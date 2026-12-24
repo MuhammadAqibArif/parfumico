@@ -2,7 +2,7 @@ export default function LoginPage() {
   return (
     <main className="login-shell">
       <section className="login-brand" aria-label="Parfumico introduction">
-        <div className="brand-mark"><span className="brand-dot" /> PARFUMICO</div>
+        <div className="brand-mark"><img src="/images/parfumico-emblem.png" alt="" /> <span>PARFUMICO</span></div>
         <div className="hero-copy"><p className="kicker">A private archive of beautiful things</p><h1>Your scent,<br /><em>your story.</em></h1><p>A considered space for the fragrances you own, the ones you love, and the next bottle you are dreaming about.</p></div>
         <div className="scent-card"><div className="bottle"><span className="bottle-cap" /><span className="bottle-label">PARFUMICO<br /><small>NO. 01</small></span></div><div><p className="scent-name">The collection</p><p className="scent-note">Bergamot · Iris · Cedarwood</p></div></div>
       </section>

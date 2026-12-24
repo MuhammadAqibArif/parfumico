@@ -10,8 +10,8 @@ a { padding: .9rem 1.2rem; border-radius: 999px; background: var(--accent); colo
 a.secondary { background: transparent; color: var(--foreground); border: 1px solid #5f4d52; }
 .login-shell { min-height: 100vh; display: grid; grid-template-columns: 1.1fr .9fr; max-width: 1220px; padding: 3rem 2.5rem; align-items: center; gap: 7vw; }
 .login-brand { padding: 2rem 0; }
-.brand-mark { display: inline-flex; align-items: center; gap: .7rem; color: var(--foreground); font-size: .85rem; letter-spacing: .24em; font-weight: 700; }
-.brand-dot { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 .35rem rgba(228,169,157,.12); }
+.brand-mark { display: inline-flex; align-items: center; gap: .65rem; color: var(--foreground); font-size: .85rem; letter-spacing: .24em; font-weight: 700; }
+.brand-mark img { width: 2rem; height: 2rem; object-fit: contain; filter: drop-shadow(0 .3rem .5rem rgba(0,0,0,.28)); }
 .hero-copy { margin-top: 7rem; }
 .kicker { text-transform: uppercase; letter-spacing: .2em; font-size: .68rem !important; color: var(--gold) !important; }
 .login-brand h1 { font-size: clamp(3.4rem, 7vw, 6.5rem); margin: 1.4rem 0 1.5rem; max-width: 620px; letter-spacing: -.04em; }
