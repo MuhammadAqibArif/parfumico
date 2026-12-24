@@ -1,6 +1,6 @@
 :root { color-scheme: dark; --background: #120f10; --foreground: #f8efe9; --muted: #b8a9a3; --accent: #e4a99d; --gold: #c7a77b; --panel: rgba(31, 24, 26, .78); }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: radial-gradient(ellipse at 76% 10%, #5b3741 0, transparent 26%), radial-gradient(ellipse at 5% 90%, #35232a 0, transparent 30%), var(--background); color: var(--foreground); font-family: Arial, sans-serif; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(90deg, rgba(18,15,16,.98) 0%, rgba(18,15,16,.87) 32%, rgba(18,15,16,.42) 62%, rgba(18,15,16,.12) 100%), url('/images/perfumico-login-still-life.png') center / cover no-repeat; color: var(--foreground); font-family: Arial, sans-serif; }
 main { max-width: 820px; margin: 0 auto; padding: 18vh 2rem; }
 .eyebrow { color: var(--accent); letter-spacing: .28em; font-size: .75rem; }
 h1 { max-width: 700px; font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 6rem); line-height: .95; font-weight: 400; margin: 1.5rem 0; }
