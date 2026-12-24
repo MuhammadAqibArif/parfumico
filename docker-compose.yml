@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: parfumico-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: parfumico
+      POSTGRES_PASSWORD: parfumico
+      POSTGRES_DB: parfumico
+    ports:
+      - "5432:5432"
+    volumes:
+      - parfumico-postgres-data:/var/lib/postgresql/data
+volumes:
+  parfumico-postgres-data:

@@ -1,0 +1,1 @@
+{"name":"parfumico","private":true,"version":"0.1.0","packageManager":"pnpm@9.15.0","scripts":{"dev":"pnpm --parallel --filter @parfumico/web --filter @parfumico/api dev","build":"pnpm -r build","lint":"pnpm -r lint","typecheck":"pnpm -r typecheck"},"engines":{"node":">=20"}}
