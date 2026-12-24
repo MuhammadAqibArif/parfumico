@@ -1,6 +1,8 @@
 :root { color-scheme: dark; --background: #120f10; --foreground: #f8efe9; --muted: #b8a9a3; --accent: #e4a99d; --gold: #c7a77b; --panel: rgba(31, 24, 26, .78); }
+:root[data-theme="light"] { color-scheme: light; --background: #f5eee9; --foreground: #2c2021; --muted: #705e5c; --accent: #b87573; --gold: #9b7046; --panel: rgba(255, 252, 249, .78); }
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; background: linear-gradient(90deg, rgba(18,15,16,.98) 0%, rgba(18,15,16,.87) 32%, rgba(18,15,16,.42) 62%, rgba(18,15,16,.12) 100%), url('/images/perfumico-login-still-life.png') center / cover no-repeat; color: var(--foreground); font-family: Arial, sans-serif; }
+body { margin: 0; min-height: 100vh; background: linear-gradient(90deg, rgba(18,15,16,.98) 0%, rgba(18,15,16,.87) 32%, rgba(18,15,16,.42) 62%, rgba(18,15,16,.12) 100%), url('/images/perfumico-login-still-life.png') center / cover no-repeat; color: var(--foreground); font-family: Arial, sans-serif; transition: background .35s, color .35s; }
+:root[data-theme="light"] body { background: linear-gradient(90deg, rgba(247,239,233,.98) 0%, rgba(247,239,233,.88) 32%, rgba(247,239,233,.38) 62%, rgba(247,239,233,.08) 100%), url('/images/perfumico-login-still-life.png') center / cover no-repeat; }
 main { max-width: 820px; margin: 0 auto; padding: 18vh 2rem; }
 .eyebrow { color: var(--accent); letter-spacing: .28em; font-size: .75rem; }
 h1 { max-width: 700px; font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 6rem); line-height: .95; font-weight: 400; margin: 1.5rem 0; }
@@ -10,19 +12,28 @@ a { padding: .9rem 1.2rem; border-radius: 999px; background: var(--accent); colo
 a.secondary { background: transparent; color: var(--foreground); border: 1px solid #5f4d52; }
 .login-shell { min-height: 100vh; display: grid; grid-template-columns: 1.1fr .9fr; max-width: 1220px; padding: 3rem 2.5rem; align-items: center; gap: 7vw; }
 .login-brand { padding: 2rem 0; }
+.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .brand-mark { display: inline-flex; align-items: center; gap: .65rem; color: var(--foreground); font-size: .85rem; letter-spacing: .24em; font-weight: 700; }
 .brand-mark img { width: 2rem; height: 2rem; object-fit: contain; filter: drop-shadow(0 .3rem .5rem rgba(0,0,0,.28)); }
 .hero-copy { margin-top: 7rem; }
 .kicker { text-transform: uppercase; letter-spacing: .2em; font-size: .68rem !important; color: var(--gold) !important; }
 .login-brand h1 { font-size: clamp(3.4rem, 7vw, 6.5rem); margin: 1.4rem 0 1.5rem; max-width: 620px; letter-spacing: -.04em; }
 .login-brand h1 em { color: var(--accent); font-weight: 400; }
+.theme-toggle, .audience-switch button { border: 0; font: inherit; cursor: pointer; }
+.theme-toggle { background: rgba(255,255,255,.08); color: var(--foreground); border: 1px solid rgba(255,255,255,.16); border-radius: 999px; padding: .55rem .8rem; font-size: .72rem; }
+.theme-toggle span { color: var(--gold); font-size: 1rem; }
+.audience-switch { display: inline-flex; gap: .2rem; margin-top: 5rem; padding: .25rem; background: rgba(0,0,0,.2); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; }
+.audience-switch button { padding: .6rem 1.1rem; border-radius: 999px; background: transparent; color: var(--muted); font-size: .78rem; }
+.audience-switch button.active { background: var(--accent); color: #241719; }
 .login-brand p { color: var(--muted); line-height: 1.7; max-width: 410px; font-size: 1.08rem; }
 .login-card { background: var(--panel); border: 1px solid rgba(255,255,255,.13); border-radius: 1.5rem; padding: clamp(1.6rem, 5vw, 3.2rem); box-shadow: 0 1.5rem 5rem rgba(0,0,0,.35); backdrop-filter: blur(18px); }
 .login-card h2 { font-family: Georgia, serif; font-size: 2.2rem; font-weight: 400; margin: 0 0 .6rem; }
+.card-kicker { color: var(--gold) !important; letter-spacing: .2em; font-size: .65rem !important; margin: 0 0 .8rem !important; }
 .login-card > p { color: var(--muted); margin: 0 0 2rem; }
 .field { display: grid; gap: .55rem; margin-bottom: 1.15rem; }
 .field label { font-size: .82rem; color: #d8cbc6; }
-.field input { width: 100%; border: 1px solid #55464b; border-radius: .75rem; padding: .95rem 1rem; background: #1c171a; color: var(--foreground); font: inherit; outline: none; }
+.field input { width: 100%; border: 1px solid #55464b; border-radius: .75rem; padding: .95rem 1rem; background: rgba(28,23,26,.72); color: var(--foreground); font: inherit; outline: none; }
+:root[data-theme="light"] .field input { background: rgba(255,255,255,.72); border-color: #d3bfbb; }
 .field input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(228,169,157,.12); }
 .login-meta { display: flex; justify-content: space-between; align-items: center; margin: .1rem 0 1.5rem; font-size: .82rem; }
 .remember { display: flex; gap: .5rem; align-items: center; color: var(--muted); }
@@ -32,7 +43,7 @@ a.secondary { background: transparent; color: var(--foreground); border: 1px sol
 .submit:hover { transform: translateY(-2px); background: #f0b9ae; }
 .signup { text-align: center; color: var(--muted); font-size: .88rem; margin: 1.7rem 0 0; }
 .signup a { color: var(--foreground); padding: 0; background: none; text-decoration: underline; text-underline-offset: .2rem; }
-@media (max-width: 800px) { .login-shell { grid-template-columns: 1fr; padding: 1.2rem; gap: 1rem; } .login-brand { padding: 1rem 0 0; } .login-brand h1 { margin: 2rem 0 1rem; font-size: 3.5rem; } .login-card { margin-bottom: 1rem; } }
+@media (max-width: 800px) { .login-shell { grid-template-columns: 1fr; padding: 1.2rem; gap: 1rem; } .login-brand { padding: 1rem 0 0; } .hero-copy { margin-top: 3rem; } .audience-switch { margin-top: 3rem; } .login-brand h1 { margin: 2rem 0 1rem; font-size: 3.5rem; } .login-card { margin-bottom: 1rem; } }
 .scent-card { display: flex; align-items: center; gap: 1.3rem; margin-top: 4.5rem; color: var(--muted); }
 .bottle { position: relative; width: 4.2rem; height: 5.3rem; border: 1px solid rgba(228,169,157,.5); border-radius: .55rem .55rem .8rem .8rem; background: linear-gradient(135deg, rgba(228,169,157,.42), rgba(79,42,49,.7)); box-shadow: inset 8px 0 16px rgba(255,255,255,.08), 0 1rem 2.2rem rgba(0,0,0,.3); display: grid; place-items: center; }
 .bottle-cap { position: absolute; top: -.8rem; width: 1.7rem; height: .85rem; border: 1px solid rgba(199,167,123,.7); background: #302226; border-radius: .2rem .2rem 0 0; }
