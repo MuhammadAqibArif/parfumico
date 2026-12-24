@@ -24,7 +24,7 @@ a.secondary { background: transparent; color: var(--foreground); border: 1px sol
 :root[data-theme="light"] .login-shell.audience-female { background-image: linear-gradient(90deg, rgba(247,239,233,.98) 0%, rgba(247,239,233,.88) 32%, rgba(247,239,233,.38) 62%, rgba(247,239,233,.08) 100%), url('/images/female-background.png'); }
 :root[data-theme="light"] .login-shell.audience-male { background-image: linear-gradient(90deg, rgba(235,232,226,.98) 0%, rgba(235,232,226,.9) 32%, rgba(235,232,226,.45) 62%, rgba(235,232,226,.1) 100%), url('/images/male-background.png'); }
 .login-brand { padding: 2rem 0; }
-.brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.login-header { position: absolute; z-index: 3; top: 1.5rem; left: max(2.5rem, calc((100vw - 1220px) / 2)); right: max(2.5rem, calc((100vw - 1220px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .header-controls { display: flex; align-items: center; gap: .7rem; }
 .brand-mark { display: inline-flex; align-items: center; gap: .65rem; color: var(--foreground); font-size: .85rem; letter-spacing: .24em; font-weight: 700; }
 .brand-mark img { width: 2rem; height: 2rem; object-fit: contain; filter: drop-shadow(0 .3rem .5rem rgba(0,0,0,.28)); }
@@ -57,7 +57,7 @@ a.secondary { background: transparent; color: var(--foreground); border: 1px sol
 .submit:hover { transform: translateY(-2px); background: #f0b9ae; }
 .signup { text-align: center; color: var(--muted); font-size: .88rem; margin: 0; padding-top: 1.25rem; line-height: 1.5; }
 .signup a { color: var(--foreground); padding: 0; background: none; text-decoration: underline; text-underline-offset: .2rem; }
-@media (max-width: 800px) { .login-shell { height: auto; min-height: 100svh; grid-template-columns: 1fr; padding: 1.2rem; gap: 1rem; } .login-brand { padding: 1rem 0 0; } .header-controls { gap: .35rem; } .theme-toggle { padding: .5rem .65rem; font-size: .65rem; } .audience-switch button { padding: .55rem .7rem; } .hero-copy { margin-top: 3rem; } .login-brand h1 { margin: 2rem 0 1rem; font-size: 3.5rem; } .login-card { margin-bottom: 1rem; } }
+@media (max-width: 800px) { .login-shell { height: auto; min-height: 100svh; grid-template-columns: 1fr; padding: 6rem 1.2rem 1.2rem; gap: 1rem; } .login-header { top: 1.2rem; left: 1.2rem; right: 1.2rem; } .login-brand { padding: 1rem 0 0; } .header-controls { gap: .35rem; } .theme-toggle { padding: .5rem .65rem; font-size: .65rem; } .audience-switch button { padding: .55rem .7rem; } .hero-copy { margin-top: 3rem; } .login-brand h1 { margin: 2rem 0 1rem; font-size: 3.5rem; } .login-card { margin-bottom: 1rem; } }
 .scent-card { display: flex; align-items: center; gap: 1.3rem; margin-top: 4.5rem; color: var(--muted); }
 .bottle { position: relative; width: 4.2rem; height: 5.3rem; border: 1px solid rgba(228,169,157,.5); border-radius: .55rem .55rem .8rem .8rem; background: linear-gradient(135deg, rgba(228,169,157,.42), rgba(79,42,49,.7)); box-shadow: inset 8px 0 16px rgba(255,255,255,.08), 0 1rem 2.2rem rgba(0,0,0,.3); display: grid; place-items: center; }
 .bottle-cap { position: absolute; top: -.8rem; width: 1.7rem; height: .85rem; border: 1px solid rgba(199,167,123,.7); background: #302226; border-radius: .2rem .2rem 0 0; }
