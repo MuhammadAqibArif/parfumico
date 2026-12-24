@@ -14,11 +14,15 @@ h1 { max-width: 700px; font-family: Georgia, serif; font-size: clamp(3rem, 8vw, 
 .actions { display: flex; gap: 1rem; margin-top: 2.5rem; }
 a { padding: .9rem 1.2rem; border-radius: 999px; background: var(--accent); color: #241719; text-decoration: none; font-weight: 700; }
 a.secondary { background: transparent; color: var(--foreground); border: 1px solid #5f4d52; }
-.login-shell { min-height: 100vh; width: 100%; display: grid; grid-template-columns: 1.1fr .9fr; max-width: none; padding: 3rem max(2.5rem, calc((100vw - 1220px) / 2)); align-items: center; gap: 7vw; background-position: center; background-size: cover; background-repeat: no-repeat; }
-.login-shell.audience-female { background-image: linear-gradient(90deg, rgba(18,15,16,.98) 0%, rgba(18,15,16,.87) 32%, rgba(18,15,16,.42) 62%, rgba(18,15,16,.12) 100%), url('/images/perfumico-login-still-life.png'); }
-.login-shell.audience-male { background-image: linear-gradient(90deg, rgba(13,14,15,.99) 0%, rgba(13,14,15,.9) 32%, rgba(13,14,15,.5) 62%, rgba(13,14,15,.12) 100%), url('/images/perfumico-login-still-life-male.png'); }
-:root[data-theme="light"] .login-shell.audience-female { background-image: linear-gradient(90deg, rgba(247,239,233,.98) 0%, rgba(247,239,233,.88) 32%, rgba(247,239,233,.38) 62%, rgba(247,239,233,.08) 100%), url('/images/perfumico-login-still-life.png'); }
-:root[data-theme="light"] .login-shell.audience-male { background-image: linear-gradient(90deg, rgba(235,232,226,.98) 0%, rgba(235,232,226,.9) 32%, rgba(235,232,226,.45) 62%, rgba(235,232,226,.1) 100%), url('/images/perfumico-login-still-life-male.png'); }
+.login-shell { position: relative; overflow: hidden; min-height: 100vh; width: 100%; display: grid; grid-template-columns: 1.1fr .9fr; max-width: none; padding: 3rem max(2.5rem, calc((100vw - 1220px) / 2)); align-items: center; gap: 7vw; background: var(--background); }
+.audience-background { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; opacity: .8; }
+.login-shell::after { content: ""; position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgba(18,15,16,.98) 0%, rgba(18,15,16,.87) 32%, rgba(18,15,16,.42) 62%, rgba(18,15,16,.12) 100%); }
+.login-shell.audience-male::after { background: linear-gradient(90deg, rgba(13,14,15,.99) 0%, rgba(13,14,15,.9) 32%, rgba(13,14,15,.5) 62%, rgba(13,14,15,.12) 100%); }
+.login-shell > *:not(.audience-background) { position: relative; z-index: 2; }
+.login-shell.audience-female { background-image: linear-gradient(90deg, rgba(18,15,16,.98) 0%, rgba(18,15,16,.87) 32%, rgba(18,15,16,.42) 62%, rgba(18,15,16,.12) 100%), url('/images/female-background.png'); }
+.login-shell.audience-male { background-image: linear-gradient(90deg, rgba(13,14,15,.99) 0%, rgba(13,14,15,.9) 32%, rgba(13,14,15,.5) 62%, rgba(13,14,15,.12) 100%), url('/images/male-background.png'); }
+:root[data-theme="light"] .login-shell.audience-female { background-image: linear-gradient(90deg, rgba(247,239,233,.98) 0%, rgba(247,239,233,.88) 32%, rgba(247,239,233,.38) 62%, rgba(247,239,233,.08) 100%), url('/images/female-background.png'); }
+:root[data-theme="light"] .login-shell.audience-male { background-image: linear-gradient(90deg, rgba(235,232,226,.98) 0%, rgba(235,232,226,.9) 32%, rgba(235,232,226,.45) 62%, rgba(235,232,226,.1) 100%), url('/images/male-background.png'); }
 .login-brand { padding: 2rem 0; }
 .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .header-controls { display: flex; align-items: center; gap: .7rem; }
