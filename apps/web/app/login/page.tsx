@@ -5,7 +5,7 @@ export default function LoginPage() {
   const [audience, setAudience] = useState<Audience>("male"); const [theme, setTheme] = useState<Theme>("dark");
   useEffect(() => { const saved = window.localStorage.getItem("parfumico-theme") as Theme | null; if (saved === "light" || saved === "dark") setTheme(saved); }, []);
   useEffect(() => { document.documentElement.dataset.theme = theme; window.localStorage.setItem("parfumico-theme", theme); }, [theme]);
-  useEffect(() => { document.documentElement.dataset.audience = audience; }, [audience]);
+  useEffect(() => { document.documentElement.dataset.audience = audience; window.localStorage.setItem("parfumico-audience", audience); }, [audience]);
   const isFemale = audience === "female";
   return <main className={`login-shell ${isFemale ? "audience-female" : "audience-male"}`}>
     <img className="audience-background" src={isFemale ? "/images/female-background.png" : "/images/male-background.png"} alt="" aria-hidden="true" />
